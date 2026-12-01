@@ -48,4 +48,4 @@ Fields are required unless marked optional. `ID` fields are stable primary keys 
 | Members who received a given lot | Filter Distribution Items by lot, then join to Distribution and Member for dates, quantities, and recipients. |
 | Overdue grow-outs | Select assignments with `due_on` before the reference date and status `assigned` or `in_progress`. |
 
-Open `er-diagram.drawio` in diagrams.net to edit the figure; re-export the PDF when the model changes. The SQL schema in [issue #3](https://github.com/jarcur1/csc4402-team-project/issues/3) should be checked against these rules before the team submits the report.
+Open `er-diagram.drawio` in diagrams.net to edit the figure; re-export the PDF when the model changes. Check the [SQL schema](../database/schema.sql) against these rules before submitting the report.

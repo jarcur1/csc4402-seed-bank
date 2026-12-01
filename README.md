@@ -43,7 +43,7 @@ Install **Python 3.11 or later** with **SQLite 3.37 or later**. Unzip the code p
 
 ### Owen: Five test queries and expected results
 
-The five SQL queries, expected results, and run instructions are tracked in [Owen’s issue #6](https://github.com/jarcur1/csc4402-team-project/issues/6).
+See [Owen’s five SQL queries](queries/test_queries.sql) and the [run instructions and expected results](queries/expected_results.md).
 
 ### Trey: Application interfaces
 
