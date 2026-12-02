@@ -1,50 +1,55 @@
-# CSC4402: Community Seed Bank & Regeneration Cooperative
+# CSC4402: Community Seed Bank Database
 
-A local SQLite database and command-line application for a nonprofit that collects seed lots, tracks stock and germination, distributes seeds to members, and assigns growers to replenish varieties. All records are synthetic. No hosting, database server, SQLite shell, or third-party Python packages are required.
+An SQLite database and command-line application for a community seed bank; all data is synthetic and everything uses only the Python standard library.
 
-## Run the project
+## Requirements
 
-Install **Python 3.11 or later** with **SQLite 3.37 or later**. Unzip the code package and open a terminal in the folder containing this README. On Windows, substitute `py -3` if `python` is not on your PATH.
+Python 3.11 or later. Its bundled SQLite (3.37 or later) is enough: no packages and no database server are needed.
 
-1. **Check versions and run the automated tests.**
+Run every command from the repository root after cloning. On Windows, use `py -3` instead of `python` if `python` is not on your PATH.
 
-   ```sh
-   python -c "import sys, sqlite3; print(sys.version.split()[0], sqlite3.sqlite_version)"
-   python -m unittest discover -s tests -v
-   ```
+```sh
+python -c "import sys, sqlite3; print(sys.version.split()[0], sqlite3.sqlite_version)"
+```
 
-2. **Regenerate the default dataset for the CLI demo.** The generator needs a new filename and refuses to overwrite existing files. Defaults are seed `4402` and reference date `2026-11-29`.
+## Mount the database
 
-   ```sh
-   python scripts/generate_data.py --database database/seedbank-demo.db
-   ```
+The included `database/seedbank.db` is already populated and ready to use.
 
-3. **Try the application against the generated test database, not the included `database/seedbank.db`.** Choose `1` for inventory, `2` for germination, `3` for distributions, or `4` for grow-outs. Choose `0` to go back or exit. See the [interface guide](docs/application-interfaces.md) and the [CLI acceptance cases](INTEGRATION.md#3-exercise-all-four-cli-workflows).
+To build a fresh copy with identical data, generate it to a new filename:
 
-   ```sh
-   python -m app.cli --database database/seedbank-demo.db
-   ```
+```sh
+python scripts/generate_data.py --database database/seedbank-demo.db
+```
 
-   To repeat the CLI demo from clean data, generate to a new filename and pass that path instead.
+The target must be a new filename; the generator never overwrites an existing file.
 
-## Project files
+For an empty database with only the schema:
 
-### Joseph: E-R diagram
+```sh
+python -m app.db database/seedbank-empty.db
+```
 
-[Editable diagram](design/er-diagram.drawio), [PDF figure](design/er-diagram.pdf), and [entity dictionary](design/er-model.md).
+## Run the application
 
-### Jordan: Relational schema and inventory integrity
+```sh
+python -m app.cli --database database/seedbank-demo.db
+```
 
-[SQLite schema](database/schema.sql), [database contract](database/README.md), [shared operations](app/db.py), and [integrity tests](tests/test_db.py).
+The CLI writes to the database it opens, so use the generated copy and leave `database/seedbank.db` unchanged for the queries.
 
-### Luke: Synthetic data generation
+Menu: `1` Inventory, `2` Germination tests, `3` Distributions, `4` Grow-out coordination. `0` goes back or exits.
 
-[Populated database](database/seedbank.db), [generator](scripts/generate_data.py), [data guide](docs/data-generation.md), and [data tests](tests/test_generate_data.py).
+## Test the database
 
-### Owen: Five test queries and expected results
+```sh
+python queries/run_queries.py
+```
 
-See [Owen’s five SQL queries](queries/test_queries.sql) and the [run instructions and expected results](queries/expected_results.md).
+This prints the results of the five queries in `queries/test_queries.sql` against `database/seedbank.db`, read-only. To run them against another copy:
 
-### Trey: Application interfaces
+```sh
+python queries/run_queries.py --database database/seedbank-demo.db
+```
 
-[CLI](app/cli.py) and [application interface guide](docs/application-interfaces.md).
+The five queries check: varieties below their stock target, lots whose latest germination test is under 80%, seeds distributed per variety in the 2026-06-02 to 2026-08-30 season, every distribution of lot 1, and overdue grow-out assignments as of 2026-11-29.
