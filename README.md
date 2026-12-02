@@ -1,5 +1,8 @@
 # CSC4402: Community Seed Bank Database
 
+Group: Sheps
+Members: Jordan Arcuri, Michael(Trey) Menasco, Luke Broussard, Joseph Pena, and Owen Gaspard
+
 An SQLite database and command-line application for a community seed bank; all data is synthetic and everything uses only the Python standard library.
 
 ## Requirements
