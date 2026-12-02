@@ -1,6 +1,7 @@
 # CSC4402: Community Seed Bank Database
 
 Group: Sheps
+
 Members: Jordan Arcuri, Michael(Trey) Menasco, Luke Broussard, Joseph Pena, and Owen Gaspard
 
 AI was used to help write this README.md
