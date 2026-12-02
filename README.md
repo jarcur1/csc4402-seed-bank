@@ -3,6 +3,8 @@
 Group: Sheps
 Members: Jordan Arcuri, Michael(Trey) Menasco, Luke Broussard, Joseph Pena, and Owen Gaspard
 
+AI was used to help write this README.md
+
 An SQLite database and command-line application for a community seed bank; all data is synthetic and everything uses only the Python standard library.
 
 ## Requirements
